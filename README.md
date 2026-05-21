@@ -2,7 +2,7 @@
 
 Code accompanying the paper:
 
-> Viertonen V, Sirén A, Vierula JP, Happonen T, Nyman M, Nurminen J, Huhtanen H, Rainio O, Hirvonen J. **Automated Segmentation of Neck Abscesses from Multi-Parametric MRI Using nnU-Net.**
+> Viertonen V, Sirén A, Reima J, Vierula JP, Happonen T, Nyman M, Nurminen J, Huhtanen H, Rainio O, Hirvonen J. **Deep learning-based automated segmentation of neck abscesses on multiparametric MRI.**
 
 ## Overview
 
@@ -158,8 +158,8 @@ If you use this code, please cite:
 
 ```bibtex
 @article{viertonen2026segmentation,
-  title={Automated Segmentation of Neck Abscesses from Multi-Parametric MRI Using nnU-Net},
-  author={Viertonen, Ville and Sir\'{e}n, Aapo and Vierula, Jari-Pekka and Happonen, Tatu and Nyman, Mikko and Nurminen, Janne and Huhtanen, Heidi and Rainio, Oona and Hirvonen, Jussi},
+  title={Deep learning-based automated segmentation of neck abscesses on multiparametric MRI},
+  author={Viertonen, Ville and Sir\'{e}n, Aapo and Reima, Julius and Vierula, Jari-Pekka and Happonen, Tatu and Nyman, Mikko and Nurminen, Janne and Huhtanen, Heidi and Rainio, Oona and Hirvonen, Jussi},
   year={2026}
 }
 ```
