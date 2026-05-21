@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# Data & results (never commit clinical data or outputs)
+*.nii
+*.nii.gz
+*.csv
+*.png
+nnUNet_raw/
+nnUNet_preprocessed/
+nnUNet_results/
