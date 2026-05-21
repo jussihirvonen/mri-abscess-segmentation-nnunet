@@ -1,4 +1,4 @@
-# nnU-Net Segmentation of Neck Abscesses from Multi-Parametric MRI
+# Deep learning-based automated segmentation of neck abscesses on multiparametric MRI
 
 Code accompanying the paper:
 
