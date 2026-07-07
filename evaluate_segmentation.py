@@ -308,20 +308,26 @@ def icc_2_1(rater1, rater2):
     icc = (MS_rows - MS_error) / (MS_rows + (k - 1) * MS_error
                                    + k * (MS_cols - MS_error) / n)
 
-    # 95% CI via F distribution (Shrout & Fleiss 1979; McGraw & Wong 1996)
-    alpha = 0.05
-    F_val = MS_rows / MS_error
-    df1 = n - 1
-    df2 = (n - 1) * (k - 1)
+    # 95% CI: ICC(A,1) absolute-agreement interval (McGraw & Wong 1996) with
+    # Satterthwaite degrees of freedom. A previous version used F = MS_rows /
+    # MS_error, a consistency-type interval that is inconsistent with the
+    # absolute-agreement point estimate and, under rater bias, could yield a
+    # lower confidence limit exceeding the point estimate.
+    if MS_error == 0 or icc >= 1.0:
+        return float(icc), float("nan"), float("nan")
 
-    F_crit_upper = f_dist.ppf(1 - alpha / 2, df1, df2)
-    F_crit_lower = f_dist.ppf(alpha / 2, df1, df2)
+    a_ = (k * icc) / (n * (1 - icc))
+    b_ = 1 + (k * icc * (n - 1)) / (n * (1 - icc))
+    v = (a_ * MS_cols + b_ * MS_error) ** 2 / (
+        (a_ * MS_cols) ** 2 / (k - 1) + (b_ * MS_error) ** 2 / ((n - 1) * (k - 1)))
 
-    F_L = F_val / F_crit_upper
-    F_U = F_val / F_crit_lower
+    F_lower = f_dist.ppf(0.975, n - 1, v)
+    F_upper = f_dist.ppf(0.975, v, n - 1)
 
-    ci_lower = max((F_L - 1) / (F_L + k - 1), 0)
-    ci_upper = min((F_U - 1) / (F_U + k - 1), 1)
+    ci_lower = max(n * (MS_rows - F_lower * MS_error) /
+                   (F_lower * (k * MS_cols + (k * n - k - n) * MS_error) + n * MS_rows), 0)
+    ci_upper = min(n * (F_upper * MS_rows - MS_error) /
+                   (k * MS_cols + (k * n - k - n) * MS_error + n * F_upper * MS_rows), 1)
 
     return float(icc), float(ci_lower), float(ci_upper)
 
